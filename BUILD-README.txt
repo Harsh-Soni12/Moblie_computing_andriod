@@ -18,3 +18,9 @@ Rebuild:
 The original signing configuration and keystores are retained. Keep the source archive private.
 
 
+
+=== Build 
+1. Open this project folder in Android Studio.
+2. Allow Gradle to sync dependencies automatically.
+3. Connect an Android device (USB debugging enabled) or launch an emulator.
+4. Click Run, or build a debug APK via terminal: gradlew assembleDebug
