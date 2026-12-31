@@ -3,3 +3,8 @@
 .kotlin/
 **/build/
 local.properties
+
+# Local build outputs and generated APKs
+*.apk
+*.aab
+.DS_Store
