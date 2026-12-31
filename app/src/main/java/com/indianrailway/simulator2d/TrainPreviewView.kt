@@ -546,3 +546,5 @@ class TrainPreviewView @JvmOverloads constructor(
         return Color.rgb(r, g, b)
     }
 }
+
+// Garage locomotive preview canvas aspect ratio and centering notes
