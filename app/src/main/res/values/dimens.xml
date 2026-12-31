@@ -30,3 +30,5 @@
     <dimen name="hud_btn_primary">58dp</dimen>
     <dimen name="hud_btn_secondary">48dp</dimen>
 </resources>
+
+<!-- Card corner radii, HUD pill padding, and responsive button spacing dimensions -->
