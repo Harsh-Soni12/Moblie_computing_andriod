@@ -320,3 +320,5 @@ data class Train(
             CATALOG.firstOrNull { it.id == id } ?: CATALOG[0]
     }
 }
+
+// Locomotive weight, max speed, and traction specifications
