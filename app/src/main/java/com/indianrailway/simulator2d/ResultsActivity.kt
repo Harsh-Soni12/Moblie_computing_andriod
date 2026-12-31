@@ -119,3 +119,5 @@ class ResultsActivity : AppCompatActivity() {
         binding.resultsParticles.stop()
     }
 }
+
+// Post-run performance summary, star rating display, and coin bonus breakdown notes
