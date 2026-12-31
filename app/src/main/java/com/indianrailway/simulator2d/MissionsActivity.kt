@@ -160,3 +160,5 @@ class MissionsActivity : AppCompatActivity() {
         }
     }
 }
+
+// Mission progress bar binding and reward claim button state notes
