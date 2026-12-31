@@ -58,3 +58,5 @@
         android:text="@string/action_select" />
 
 </LinearLayout>
+
+<!-- Locomotive selection item card specs, unlock badge, and select button layout -->
