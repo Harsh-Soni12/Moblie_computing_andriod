@@ -114,3 +114,5 @@
         android:progressDrawable="@drawable/progress_gold" />
 
 </LinearLayout>
+
+<!-- Route level item card thumbnail, star rating badges, and lock status layout -->
