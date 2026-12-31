@@ -71,3 +71,5 @@
         android:text="@string/quit_menu" />
 
 </LinearLayout>
+
+<!-- Pause dialog modal container, resume/restart buttons, and exit layout -->
