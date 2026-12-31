@@ -469,3 +469,5 @@ class GarageActivity : AppCompatActivity() {
         )
     }
 }
+
+// Garage locomotive selection cards, upgrade tiers, and purchase validation notes
