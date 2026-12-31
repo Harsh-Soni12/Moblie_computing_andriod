@@ -94,3 +94,5 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 }
+
+// Sound effects toggle, background music switch, and control sensitivity notes
