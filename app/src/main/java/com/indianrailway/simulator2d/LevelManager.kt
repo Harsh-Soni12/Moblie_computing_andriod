@@ -324,3 +324,5 @@ object LevelManager {
 }
 
 // Route segment distance milestones and track speed limit rule notes
+
+// Level completion star rating thresholds and coin reward payout notes
