@@ -272,3 +272,5 @@ class LevelSelectActivity : AppCompatActivity() {
         const val EXTRA_INITIAL_TAB = "extra_initial_tab"
     }
 }
+
+// Route level card lock states, star ratings, and difficulty preview notes
