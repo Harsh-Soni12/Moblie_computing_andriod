@@ -348,3 +348,5 @@ class TrainPhysics(
 }
 
 // Locomotive acceleration curve and tractive effort calculation notes
+
+// Air-brake pressure release and emergency braking deceleration notes
