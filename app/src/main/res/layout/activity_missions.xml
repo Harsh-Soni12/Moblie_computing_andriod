@@ -94,3 +94,5 @@
         android:layoutAnimation="@anim/layout_card_rise" />
 
 </LinearLayout>
+
+<!-- Daily missions list header, progress tracker, and reward banner layout -->
