@@ -4762,3 +4762,5 @@ class TrainGameView @JvmOverloads constructor(
         private const val MAX_TRACK_SLOPE_DEG = 12f
     }
 }
+
+// Track parallax scrolling and delta-time frame rendering notes
