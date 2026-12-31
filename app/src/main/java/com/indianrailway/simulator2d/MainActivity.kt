@@ -205,3 +205,5 @@ class MainActivity : AppCompatActivity() {
         soundManager = null
     }
 }
+
+// Main menu screen navigation, coin counter display, and button listeners
