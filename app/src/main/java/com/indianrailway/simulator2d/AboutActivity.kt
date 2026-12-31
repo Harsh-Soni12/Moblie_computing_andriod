@@ -36,3 +36,5 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 }
+
+// Developer credits, app version metadata, and simulator overview notes
