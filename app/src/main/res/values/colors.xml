@@ -31,3 +31,5 @@
     <color name="ripple_light">#3DFFFFFF</color>
     <color name="ripple_dark">#3306121E</color>
 </resources>
+
+<!-- Cockpit HUD color palette, signal aspect states, and glass panel tints -->
