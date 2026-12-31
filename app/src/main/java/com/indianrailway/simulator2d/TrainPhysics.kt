@@ -346,3 +346,5 @@ class TrainPhysics(
         private const val COAST_GRADE_MARGIN_KMH = 10f
     }
 }
+
+// Locomotive acceleration curve and tractive effort calculation notes
