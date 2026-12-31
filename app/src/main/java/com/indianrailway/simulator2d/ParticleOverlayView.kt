@@ -106,3 +106,5 @@ class ParticleOverlayView @JvmOverloads constructor(
         postInvalidateOnAnimation()
     }
 }
+
+// Exhaust smoke plume and wheel-brake spark particle lifecycle notes
