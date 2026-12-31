@@ -53,3 +53,5 @@
         android:text="@string/claimed" />
 
 </LinearLayout>
+
+<!-- Mission item card progress bar, coin reward badge, and claim button layout -->
