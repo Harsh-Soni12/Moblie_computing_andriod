@@ -56,3 +56,5 @@
         android:text="@string/action_buy" />
 
 </LinearLayout>
+
+<!-- Upgrade shop item card icon, coin cost badge, and purchase button layout -->
