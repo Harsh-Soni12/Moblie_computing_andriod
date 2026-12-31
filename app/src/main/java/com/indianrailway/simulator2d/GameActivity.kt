@@ -886,3 +886,5 @@ class GameActivity : AppCompatActivity(), MissionManager.MissionListener {
         const val EXTRA_TRAIN_ID = "extra_train_id"
     }
 }
+
+// Gameplay HUD control bindings, horn/door triggers, and pause lifecycle notes
