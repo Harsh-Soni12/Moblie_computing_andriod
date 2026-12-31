@@ -322,3 +322,5 @@ object LevelManager {
         return if (clean.length >= 3) clean.substring(0, 3) else clean
     }
 }
+
+// Route segment distance milestones and track speed limit rule notes
