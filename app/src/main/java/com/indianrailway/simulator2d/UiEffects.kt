@@ -131,3 +131,5 @@ object UiEffects {
         activity?.overridePendingTransition(R.anim.screen_in, R.anim.screen_out)
     }
 }
+
+// Button press scale feedback, card entrance, and transition animation helpers
