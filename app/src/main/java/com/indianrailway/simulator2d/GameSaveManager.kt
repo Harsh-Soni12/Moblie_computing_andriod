@@ -384,3 +384,5 @@ class GameSaveManager(context: Context) {
         @JvmStatic fun getSanderKitKey(): String = KEY_PACK_SANDER
     }
 }
+
+// SharedPreferences persistence for coins, unlocked locomotives, and level stars
