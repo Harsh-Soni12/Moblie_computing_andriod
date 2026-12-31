@@ -1,0 +1,1 @@
+-keep class com.indianrailway.simulator2d.** { *; }

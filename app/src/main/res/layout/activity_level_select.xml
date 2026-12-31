@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_menu"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_8"
+        android:background="@drawable/bg_glass_hud"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/space_12"
+        android:paddingVertical="@dimen/space_8">
+
+        <Button
+            android:id="@+id/btnLevelsBack"
+            style="@style/Widget.Irs.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/back" />
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="@dimen/space_12"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_route" />
+
+        <TextView
+            style="@style/TextAppearance.Irs.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:layout_weight="1"
+            android:text="@string/routes_title" />
+    </LinearLayout>
+
+    <!-- Game Modes Filter Strip -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="@dimen/space_8">
+
+            <Button
+                android:id="@+id/btnModeCareer"
+                style="@style/Widget.Irs.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:text="@string/mode_career" />
+
+            <Button
+                android:id="@+id/btnModeRealLife"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:text="@string/mode_real_life" />
+
+            <Button
+                android:id="@+id/btnModeFreeDrive"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:text="@string/mode_free_drive" />
+
+            <Button
+                android:id="@+id/btnModeCargo"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:text="@string/mode_cargo" />
+
+            <Button
+                android:id="@+id/btnModePassenger"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:text="@string/mode_passenger" />
+
+            <Button
+                android:id="@+id/btnModeTime"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:text="@string/mode_time" />
+
+            <Button
+                android:id="@+id/btnModeEndless"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_endless" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/tvSelectedModeDesc"
+        style="@style/TextAppearance.Irs.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_8"
+        android:background="@drawable/bg_hud_pill"
+        android:paddingHorizontal="@dimen/space_12"
+        android:paddingVertical="6dp"
+        android:textColor="@color/gold_highlight"
+        android:textStyle="bold" />
+
+    <!-- Levels Grid -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLevelsGrid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layoutAnimation="@anim/layout_card_rise" />
+
+    <!-- Free Drive Configurator -->
+    <ScrollView
+        android:id="@+id/layoutFreeDriveConfig"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_panel_highlight"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_12"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_hud_pill"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_12">
+
+                    <TextView
+                        style="@style/TextAppearance.Irs.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_route" />
+
+                    <Spinner
+                        android:id="@+id/spinnerFreeRoute"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/touch_min"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:background="@drawable/bg_top_stat_pill" />
+
+                    <TextView
+                        style="@style/TextAppearance.Irs.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:text="@string/select_loco" />
+
+                    <Spinner
+                        android:id="@+id/spinnerFreeTrain"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/touch_min"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:background="@drawable/bg_top_stat_pill" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_hud_pill"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_12">
+
+                    <TextView
+                        style="@style/TextAppearance.Irs.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/weather" />
+
+                    <Spinner
+                        android:id="@+id/spinnerFreeWeather"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/touch_min"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:background="@drawable/bg_top_stat_pill" />
+
+                    <TextView
+                        style="@style/TextAppearance.Irs.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:text="@string/time_of_day" />
+
+                    <Spinner
+                        android:id="@+id/spinnerFreeTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/touch_min"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:background="@drawable/bg_top_stat_pill" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnStartFreeDrive"
+                style="@style/Widget.Irs.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_16"
+                android:drawableStart="@drawable/ic_play"
+                android:drawablePadding="@dimen/space_8"
+                android:minWidth="248dp"
+                android:text="@string/start_free_drive" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

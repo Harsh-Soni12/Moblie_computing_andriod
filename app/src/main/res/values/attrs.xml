@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CabLeverView">
+        <attr name="leverMode" format="enum">
+            <enum name="drive_gear" value="0" />
+            <enum name="throttle_brake" value="1" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="AnalogGaugeView">
+        <attr name="gaugeType" format="enum">
+            <enum name="pressure" value="0" />
+            <enum name="speedometer" value="1" />
+        </attr>
+    </declare-styleable>
+</resources>

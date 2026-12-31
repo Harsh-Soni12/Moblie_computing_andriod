@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="text_display">34sp</dimen>
+    <dimen name="text_title">24sp</dimen>
+    <dimen name="text_body">17sp</dimen>
+    <dimen name="text_caption">15sp</dimen>
+    <dimen name="screen_padding">24dp</dimen>
+    <dimen name="cab_lever_size">124dp</dimen>
+    <dimen name="cab_side_margin">128dp</dimen>
+    <dimen name="cab_deck_height">136dp</dimen>
+    <dimen name="hud_throttle_width">80dp</dimen>
+    <dimen name="hud_throttle_height">224dp</dimen>
+    <dimen name="hud_speedometer_size">122dp</dimen>
+    <dimen name="hud_pressure_size">68dp</dimen>
+    <dimen name="hud_btn_primary">66dp</dimen>
+    <dimen name="hud_btn_secondary">54dp</dimen>
+</resources>

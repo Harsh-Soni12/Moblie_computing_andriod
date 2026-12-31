@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.IndianRailwaySim" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/signal_orange</item>
+        <item name="colorPrimaryVariant">@color/signal_orange_dark</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorSecondary">@color/railway_blue</item>
+        <item name="colorOnSecondary">@color/text_white</item>
+        <item name="colorSurface">@color/panel_navy</item>
+        <item name="colorOnSurface">@color/text_white</item>
+        <item name="colorError">@color/danger_red</item>
+        <item name="android:colorBackground">@color/bg_navy</item>
+        <item name="android:windowBackground">@color/bg_navy</item>
+        <item name="android:statusBarColor">@color/bg_navy</item>
+        <item name="android:navigationBarColor">@color/bg_navy</item>
+        <item name="android:textColorPrimary">@color/text_white</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="buttonStyle">@style/Widget.Irs.Button</item>
+        <item name="materialButtonStyle">@style/Widget.Irs.Button.Primary</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Irs.Dialog</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.Irs.Dialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Irs.Dialog</item>
+        <item name="switchStyle">@style/Widget.Irs.Switch</item>
+        <item name="android:seekBarStyle">@style/Widget.Irs.SeekBar</item>
+        <item name="colorControlHighlight">@color/ripple_light</item>
+    </style>
+
+    <style name="Theme.IndianRailwaySim.Fullscreen" parent="Theme.IndianRailwaySim">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

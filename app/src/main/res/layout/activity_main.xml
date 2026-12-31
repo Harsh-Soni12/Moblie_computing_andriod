@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_menu">
+
+    <com.indianrailway.simulator2d.MenuBackgroundView
+        android:id="@+id/menuBackgroundView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/cd_menu_background"
+        android:importantForAccessibility="no" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_scrim"
+        android:importantForAccessibility="no" />
+
+    <RelativeLayout
+        android:id="@+id/mainRewardHost"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Sleek Obsidian Command Header -->
+        <LinearLayout
+            android:id="@+id/mainHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            android:layout_marginTop="@dimen/space_8"
+            android:background="@drawable/bg_glass_hud"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_12"
+            android:paddingVertical="@dimen/space_8">
+
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="@dimen/space_12"
+                android:background="@drawable/bg_rail_bay"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_launcher_fg" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/brand_kicker" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/menu_title" />
+
+                <TextView
+                    android:id="@+id/tvMainSelectedTrain"
+                    style="@style/TextAppearance.Irs.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/app_subtitle"
+                    android:textColor="@color/railway_blue_light" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_8"
+                android:background="@drawable/bg_top_stat_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/space_12"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:id="@+id/tvPilotRank"
+                    style="@style/TextAppearance.Irs.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_8"
+                    android:contentDescription="@string/cd_rank"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:maxWidth="135dp"
+                    android:textColor="@color/railway_blue_light"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="@dimen/hud_icon"
+                    android:layout_height="@dimen/hud_icon"
+                    android:contentDescription="@string/cd_stars"
+                    android:src="@drawable/ic_star" />
+
+                <TextView
+                    android:id="@+id/tvMainStars"
+                    style="@style/TextAppearance.Irs.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_4"
+                    android:layout_marginEnd="@dimen/space_12"
+                    android:textColor="@color/gold_highlight"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="@dimen/hud_icon"
+                    android:layout_height="@dimen/hud_icon"
+                    android:contentDescription="@string/cd_coins"
+                    android:src="@drawable/ic_coin" />
+
+                <TextView
+                    android:id="@+id/tvMainCoins"
+                    style="@style/TextAppearance.Irs.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_4"
+                    android:textColor="@color/railway_green"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnTopSettings"
+                style="@style/Widget.Irs.Button.Dome"
+                android:layout_width="@dimen/touch_min"
+                android:layout_height="@dimen/touch_min"
+                android:contentDescription="@string/cd_settings"
+                android:drawableTop="@drawable/ic_settings"
+                android:paddingTop="@dimen/space_12"
+                android:text="" />
+        </LinearLayout>
+
+        <!-- Main Split Showcase & Control Deck (Scrollable on compact landscape heights) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@+id/mainFooter"
+            android:layout_below="@id/mainHeader"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingVertical="6dp">
+
+            <!-- Left Showcase Bay -->
+            <LinearLayout
+                android:id="@+id/cardMainShowcase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_12"
+                android:layout_weight="1.06"
+                android:background="@drawable/bg_panel_highlight"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/space_8">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="88dp"
+                    android:background="@drawable/bg_rail_bay"
+                    android:padding="4dp">
+
+                    <com.indianrailway.simulator2d.TrainPreviewView
+                        android:id="@+id/mainTrainPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cd_train_preview" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvMainShowcaseSpecs"
+                    style="@style/TextAppearance.Irs.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:textColor="@color/gold_highlight"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="@string/menu_tagline"
+                    android:textSize="11.5sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_hud_pill"
+                    android:gravity="center_vertical"
+                    android:minHeight="42dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/space_12">
+
+                    <TextView
+                        android:id="@+id/tvMainRealLifeStatus"
+                        style="@style/TextAppearance.Irs.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/real_life_on"
+                        android:textColor="@color/railway_green"
+                        android:textStyle="bold" />
+
+                    <Switch
+                        android:id="@+id/swMainRealLife"
+                        style="@style/Widget.Irs.Switch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:minHeight="40dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Right Drive & Navigation Command Deck -->
+            <LinearLayout
+                android:id="@+id/cardMainActions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_panel"
+                android:orientation="vertical"
+                android:padding="@dimen/space_8">
+
+                <Button
+                    android:id="@+id/btnPlayCareer"
+                    style="@style/Widget.Irs.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:drawableStart="@drawable/ic_play"
+                    android:drawablePadding="@dimen/space_8"
+                    android:maxLines="1"
+                    android:minHeight="50dp"
+                    android:text="@string/play"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnPlayRealLife"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="6dp"
+                        android:text="@string/play_real_life"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnFreeDrive"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="6dp"
+                        android:text="@string/free_drive"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnLevelSelect"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:drawableTop="@drawable/ic_route"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="6dp"
+                        android:text="@string/level_select"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnTrainGarage"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:drawableTop="@drawable/ic_garage"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="6dp"
+                        android:text="@string/train_garage"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnSuppliesShop"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:drawableTop="@drawable/ic_shop"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="6dp"
+                        android:text="@string/supplies_shop"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnMissions"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawableTop="@drawable/ic_trophy"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="6dp"
+                        android:text="@string/missions"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        </ScrollView>
+
+        <!-- Bottom Action Dock -->
+        <LinearLayout
+            android:id="@+id/mainFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginHorizontal="@dimen/screen_padding"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_glass_hud"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="5dp">
+
+            <Button
+                android:id="@+id/btnDailyReward"
+                style="@style/Widget.Irs.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1.3"
+                android:drawableStart="@drawable/ic_gift"
+                android:drawablePadding="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="8dp"
+                android:text="@string/daily_reward"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnAchievements"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1.05"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:text="@string/achievements"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnSettings"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="0.9"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:text="@string/settings"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnAbout"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="0.8"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:text="@string/about_game"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnMainExit"
+                style="@style/Widget.Irs.Button.Danger"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.75"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:text="@string/exit"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_menu"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <!-- Top Depot Command Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_8"
+        android:background="@drawable/bg_glass_hud"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/space_12"
+        android:paddingVertical="@dimen/space_8">
+
+        <Button
+            android:id="@+id/btnGarageBack"
+            style="@style/Widget.Irs.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/back" />
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="@dimen/space_12"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_garage" />
+
+        <TextView
+            style="@style/TextAppearance.Irs.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:layout_weight="1"
+            android:text="@string/garage_title" />
+
+        <Button
+            android:id="@+id/btnTabLocos"
+            style="@style/Widget.Irs.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:maxLines="1"
+            android:paddingHorizontal="10dp"
+            android:text="@string/tab_locos"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnTabShop"
+            style="@style/Widget.Irs.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:maxLines="1"
+            android:paddingHorizontal="10dp"
+            android:text="@string/tab_supplies"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_top_stat_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_12"
+            android:paddingVertical="6dp">
+
+            <ImageView
+                android:layout_width="@dimen/hud_icon"
+                android:layout_height="@dimen/hud_icon"
+                android:contentDescription="@string/cd_coins"
+                android:src="@drawable/ic_coin" />
+
+            <TextView
+                android:id="@+id/tvGarageCoins"
+                style="@style/TextAppearance.Irs.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_4"
+                android:textColor="@color/gold_highlight"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Main Split Depot Workbench -->
+    <LinearLayout
+        android:id="@+id/layoutLocosPanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTrainCatalog"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/space_12"
+            android:layout_weight="0.88"
+            android:layoutAnimation="@anim/layout_card_rise" />
+
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.32"
+            android:background="@drawable/bg_panel_highlight"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_12">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="96dp"
+                    android:background="@drawable/bg_rail_bay"
+                    android:padding="4dp">
+
+                    <com.indianrailway.simulator2d.TrainPreviewView
+                        android:id="@+id/trainPreviewView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/cd_train_preview" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvGarageTrainName"
+                    style="@style/TextAppearance.Irs.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvGarageCategory"
+                    style="@style/TextAppearance.Irs.Overline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_top_stat_pill"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp" />
+
+                <TextView
+                    android:id="@+id/tvGarageDesc"
+                    style="@style/TextAppearance.Irs.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:maxLines="2" />
+
+                <TextView
+                    android:id="@+id/tvGarageCapacity"
+                    style="@style/TextAppearance.Irs.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/railway_green"
+                    android:textStyle="bold" />
+
+                <!-- Performance Rating Bars -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:background="@drawable/bg_hud_pill"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_8">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TextAppearance.Irs.Caption"
+                            android:layout_width="64dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_speed"
+                            android:textColor="@color/text_white" />
+
+                        <ProgressBar
+                            android:id="@+id/pbSpeedRating"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:max="100"
+                            android:progressDrawable="@drawable/progress_gold" />
+
+                        <TextView
+                            android:id="@+id/tvSpeedVal"
+                            style="@style/TextAppearance.Irs.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TextAppearance.Irs.Caption"
+                            android:layout_width="64dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_accel"
+                            android:textColor="@color/text_white" />
+
+                        <ProgressBar
+                            android:id="@+id/pbAccelRating"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:max="100"
+                            android:progressDrawable="@drawable/progress_green" />
+
+                        <TextView
+                            android:id="@+id/tvAccelVal"
+                            style="@style/TextAppearance.Irs.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TextAppearance.Irs.Caption"
+                            android:layout_width="64dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stat_brake"
+                            android:textColor="@color/text_white" />
+
+                        <ProgressBar
+                            android:id="@+id/pbBrakeRating"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:max="100"
+                            android:progressDrawable="@drawable/progress_cyan" />
+
+                        <TextView
+                            android:id="@+id/tvBrakeVal"
+                            style="@style/TextAppearance.Irs.Caption"
+                            android:layout_width="110dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Upgrades -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnUpgSpeed"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_4"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/text_caption" />
+
+                    <Button
+                        android:id="@+id/btnUpgAccel"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_4"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/text_caption" />
+
+                    <Button
+                        android:id="@+id/btnUpgBrake"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/text_caption" />
+                </LinearLayout>
+
+                <!-- Select & Livery -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnGarageSelectUnlock"
+                        style="@style/Widget.Irs.Button.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_4"
+                        android:layout_weight="1.25"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="8dp" />
+
+                    <Button
+                        android:id="@+id/btnGarageCustomize"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_4"
+                        android:layout_weight="0.85"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="6dp" />
+
+                    <Button
+                        android:id="@+id/btnGarageBuyLivery"
+                        style="@style/Widget.Irs.Button.Secondary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.95"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:paddingHorizontal="6dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Supplies Shop Tab -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSuppliesShop"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layoutAnimation="@anim/layout_card_rise"
+        android:visibility="gone" />
+
+</LinearLayout>

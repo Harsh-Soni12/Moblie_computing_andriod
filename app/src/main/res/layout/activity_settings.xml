@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_menu"
+    android:padding="@dimen/screen_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_12"
+            android:background="@drawable/bg_glass_hud"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_12"
+            android:paddingVertical="@dimen/space_8">
+
+            <Button
+                android:id="@+id/btnSettingsBack"
+                style="@style/Widget.Irs.Button.Secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/back" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="@dimen/space_12"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_settings" />
+
+            <TextView
+                style="@style/TextAppearance.Irs.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_8"
+                android:text="@string/settings_title"
+                android:textColor="@color/gold_highlight" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel_highlight"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_16">
+
+            <!-- Left Column: Audio & Controls -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_12"
+                android:layout_weight="1"
+                android:background="@drawable/bg_hud_pill"
+                android:orientation="vertical"
+                android:padding="@dimen/space_12">
+
+                <TextView
+                    style="@style/Widget.Irs.SectionTitle"
+                    android:text="@string/section_audio" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/music_volume" />
+
+                <SeekBar
+                    android:id="@+id/sbMusicVol"
+                    style="@style/Widget.Irs.SeekBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:text="@string/sfx_volume" />
+
+                <SeekBar
+                    android:id="@+id/sbSfxVol"
+                    style="@style/Widget.Irs.SeekBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8"
+                    android:text="@string/horn_sound_label" />
+
+                <Spinner
+                    android:id="@+id/spHornStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/touch_min"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:background="@drawable/bg_top_stat_pill" />
+
+                <TextView
+                    style="@style/Widget.Irs.SectionTitle"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:text="@string/section_controls" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sensitivity" />
+
+                <SeekBar
+                    android:id="@+id/sbSensitivity"
+                    style="@style/Widget.Irs.SeekBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="100" />
+
+                <Switch
+                    android:id="@+id/swVibration"
+                    style="@style/Widget.Irs.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/haptics_switch" />
+
+                <Switch
+                    android:id="@+id/swLeftHanded"
+                    style="@style/Widget.Irs.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/left_handed_switch" />
+
+                <Switch
+                    android:id="@+id/swLeverSpringBack"
+                    style="@style/Widget.Irs.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lever_spring_back_switch" />
+            </LinearLayout>
+
+            <!-- Right Column: Display, About & Save -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_hud_pill"
+                android:orientation="vertical"
+                android:padding="@dimen/space_12">
+
+                <TextView
+                    style="@style/Widget.Irs.SectionTitle"
+                    android:text="@string/section_display" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/graphics" />
+
+                <RadioGroup
+                    android:id="@+id/rgGraphicsQuality"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbGfxLow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/touch_min"
+                        android:text="@string/gfx_low"
+                        android:textColor="@color/text_white" />
+
+                    <RadioButton
+                        android:id="@+id/rbGfxMed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:minHeight="@dimen/touch_min"
+                        android:text="@string/gfx_med"
+                        android:textColor="@color/text_white" />
+
+                    <RadioButton
+                        android:id="@+id/rbGfxHigh"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:minHeight="@dimen/touch_min"
+                        android:text="@string/gfx_high"
+                        android:textColor="@color/text_white" />
+                </RadioGroup>
+
+                <Switch
+                    android:id="@+id/swRealLifeMode"
+                    style="@style/Widget.Irs.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/real_life_switch"
+                    android:textColor="@color/railway_green" />
+
+                <Switch
+                    android:id="@+id/swHighContrast"
+                    style="@style/Widget.Irs.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/contrast_switch" />
+
+                <TextView
+                    style="@style/Widget.Irs.SectionTitle"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:text="@string/section_about" />
+
+                <TextView
+                    style="@style/TextAppearance.Irs.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/about_settings_body" />
+
+                <Switch
+                    android:id="@+id/swDebugOverlay"
+                    style="@style/Widget.Irs.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/debug_switch" />
+
+                <Button
+                    android:id="@+id/btnSaveSettings"
+                    style="@style/Widget.Irs.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_16"
+                    android:text="@string/save_settings" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</ScrollView>

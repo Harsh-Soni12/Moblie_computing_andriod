@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ultra-Modern Midnight Obsidian & Rail Signal Palette -->
+    <color name="bg_navy">#06121E</color>
+    <color name="bg_obsidian">#050E18</color>
+    <color name="panel_navy">#0D2136</color>
+    <color name="panel_border">#255175</color>
+    <color name="panel_glass">#EB0B1D2F</color>
+    <color name="glass_surface">#E0091A2B</color>
+    <color name="glass_stroke">#4F8AB8</color>
+    <color name="surface_high">#153452</color>
+    <color name="scrim">#B8050E18</color>
+
+    <color name="railway_blue">#187498</color>
+    <color name="railway_blue_light">#67D4F5</color>
+    <color name="signal_orange">#FF9F1C</color>
+    <color name="signal_orange_dark">#D47800</color>
+    <color name="gold_highlight">#FFD859</color>
+    <color name="railway_green">#22C58B</color>
+    <color name="railway_green_dark">#15835B</color>
+    <color name="danger_red">#EF4444</color>
+    <color name="danger_red_dark">#B91C1C</color>
+
+    <color name="text_white">#F5F8FC</color>
+    <color name="text_secondary">#9FB6CA</color>
+    <color name="metallic_silver">#CBD8E4</color>
+    <color name="on_primary">#071320</color>
+    <color name="hud_translucent">#EB06121E</color>
+    <color name="speed_board_red">#DC2626</color>
+    <color name="speed_board_face">#F8F6EE</color>
+    <color name="ripple_light">#3DFFFFFF</color>
+    <color name="ripple_dark">#3306121E</color>
+</resources>

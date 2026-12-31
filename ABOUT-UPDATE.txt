@@ -1,0 +1,15 @@
+About screen update
+
+Display name: Indian Railway Simulator 2D (SDK36 removed from visible name).
+The original application ID, SDK configuration and gameplay are unchanged.
+
+Open About from the main menu.
+- Jay Khoyani: photo with glasses; https://github.com/khoyanijay6-web
+- Harsh Vaya: photo without glasses; https://github.com/Harsh-Soni12
+- Both portraits use the same 72 dp circular shape.
+- GitHub profile buttons open the matching profile in an installed browser/app.
+- The screen scrolls and has a Back button; the existing app description and
+  total distance statistic are retained.
+
+Build with JDK 17, Android SDK 36 and Build Tools 36.0.0 as described in
+BUILD-README.txt. No new dependencies are required.

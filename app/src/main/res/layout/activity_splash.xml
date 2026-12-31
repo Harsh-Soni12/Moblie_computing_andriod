@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_menu"
+    android:padding="@dimen/screen_padding">
+
+    <com.indianrailway.simulator2d.MenuBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/cd_menu_background"
+        android:importantForAccessibility="no" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_scrim"
+        android:importantForAccessibility="no" />
+
+    <com.indianrailway.simulator2d.ParticleOverlayView
+        android:id="@+id/splashParticles"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:id="@+id/splashLogoGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:background="@drawable/bg_panel_highlight"
+        android:gravity="center"
+        android:maxWidth="500dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/space_24"
+        android:paddingVertical="@dimen/space_24">
+
+        <TextView
+            style="@style/TextAppearance.Irs.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_top_stat_pill"
+            android:paddingHorizontal="@dimen/space_16"
+            android:paddingVertical="@dimen/space_4"
+            android:text="@string/splash_kicker"
+            android:textColor="@color/gold_highlight" />
+
+        <FrameLayout
+            android:layout_width="118dp"
+            android:layout_height="118dp"
+            android:layout_marginTop="@dimen/space_12"
+            android:background="@drawable/bg_rail_bay"
+            android:padding="@dimen/space_8">
+
+            <ImageView
+                android:id="@+id/splashLogoIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_launcher_fg" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/TextAppearance.Irs.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:gravity="center"
+            android:text="@string/splash_title" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:background="@drawable/bg_hud_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/space_16"
+            android:paddingVertical="6dp">
+
+            <View
+                android:id="@+id/splashSignalLight"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginEnd="@dimen/space_8"
+                android:background="@drawable/signal_dot_red"
+                android:contentDescription="@string/cd_splash_signal" />
+
+            <TextView
+                android:id="@+id/splashStatusText"
+                style="@style/TextAppearance.Irs.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/splash_status_tracks"
+                android:textColor="@color/gold_highlight"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/splashProgressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="7dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="@dimen/space_24"
+        android:layout_marginBottom="@dimen/space_12"
+        android:max="100"
+        android:progress="10"
+        android:progressDrawable="@drawable/progress_gold" />
+
+</RelativeLayout>
