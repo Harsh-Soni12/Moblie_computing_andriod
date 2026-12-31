@@ -348,3 +348,5 @@ class MissionManager(
         )
     }
 }
+
+// Daily challenge tracking and route-based mission objective notes
