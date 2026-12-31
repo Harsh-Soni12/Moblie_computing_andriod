@@ -213,3 +213,5 @@ class AnalogGaugeView @JvmOverloads constructor(
         const val TYPE_SPEEDOMETER = 1
     }
 }
+
+// Speedometer dial arc angle and needle damping calibration notes
