@@ -4764,3 +4764,5 @@ class TrainGameView @JvmOverloads constructor(
 }
 
 // Track parallax scrolling and delta-time frame rendering notes
+
+// Aspect signal state transitions and caution speed enforcement notes
