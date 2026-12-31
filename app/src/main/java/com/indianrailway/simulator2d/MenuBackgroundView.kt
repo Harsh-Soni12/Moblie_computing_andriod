@@ -235,3 +235,5 @@ class MenuBackgroundView @JvmOverloads constructor(
         canvas.drawLine(cx - dx, cy - dy, cx + dx, cy + dy, paint)
     }
 }
+
+// Animated menu sky gradient, distant horizon, and passing train loop notes
