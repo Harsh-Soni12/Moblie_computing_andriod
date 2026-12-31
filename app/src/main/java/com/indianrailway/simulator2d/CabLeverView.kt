@@ -460,3 +460,5 @@ class CabLeverView @JvmOverloads constructor(
         }
     }
 }
+
+// Throttle notch detent snap and touch drag response notes
